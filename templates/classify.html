@@ -1,0 +1,125 @@
+{% extends "base.html" %}
+
+{% block title %}
+AI Classification | EmailPro
+{% endblock %}
+
+{% block content %}
+
+<section class="classify-page">
+
+    <div class="page-heading">
+
+        <h1>
+            <i class="fa-solid fa-robot"></i>
+            AI Email Classification
+        </h1>
+
+        <p>
+            Separate business and individual email addresses automatically.
+        </p>
+
+    </div>
+
+    <div class="classification-panel">
+
+        <h2>Start Classification</h2>
+
+        <p>
+            Analyse uploaded email addresses and generate categorised mailing lists.
+        </p>
+
+        {% if data_available %}
+
+            <a href="/classify" class="primary-button">
+                <i class="fa-solid fa-wand-magic-sparkles"></i>
+                Run Classification
+            </a>
+
+        {% else %}
+
+            <a href="/upload" class="primary-button">
+                Upload CSV First
+            </a>
+
+        {% endif %}
+
+    </div>
+
+    <h2 class="section-title">Classification Overview</h2>
+
+    <div class="classification-grid">
+
+        <div class="classification-card">
+
+            <div class="classification-icon">
+                <i class="fa-solid fa-building"></i>
+            </div>
+
+            <h3>Business Emails</h3>
+
+            <p class="classification-number">
+                {{ business_emails }}
+            </p>
+
+            <p>
+                Company, organisation, support, sales and official contact emails.
+            </p>
+
+        </div>
+
+        <div class="classification-card">
+
+            <div class="classification-icon">
+                <i class="fa-solid fa-user"></i>
+            </div>
+
+            <h3>Individual Emails</h3>
+
+            <p class="classification-number">
+                {{ personal_emails }}
+            </p>
+
+            <p>
+                Personal email addresses from Gmail, Yahoo, Outlook and others.
+            </p>
+
+        </div>
+
+        <div class="classification-card">
+
+            <div class="classification-icon">
+                <i class="fa-solid fa-wand-magic-sparkles"></i>
+            </div>
+
+            <h3>Invalid Emails</h3>
+
+            <p class="classification-number">
+                {{ invalid_emails }}
+            </p>
+
+            <p>
+                Incorrect or unsupported email formats detected in the uploaded file.
+            </p>
+
+        </div>
+
+    </div>
+
+    {% if data_available %}
+
+        <div class="table-section">
+
+            <h2>Classification Results</h2>
+
+            <div class="table-wrapper">
+                {{ table | safe }}
+            </div>
+
+        </div>
+
+    {% endif %}
+
+</section>
+
+{% endblock %}

@@ -1,0 +1,125 @@
+{% extends "base.html" %}
+
+{% block title %}
+Send Campaign | EmailPro
+{% endblock %}
+
+{% block content %}
+
+<section class="send-page">
+
+    <div class="page-heading">
+        <h1>
+            <i class="fa-solid fa-paper-plane"></i>
+            Email Campaign Center
+        </h1>
+
+        <p>
+            Create, customise and launch email campaigns
+            to selected recipients.
+        </p>
+    </div>
+
+    <div class="recipient-stats">
+
+        <div class="recipient-card">
+            <i class="fa-solid fa-building"></i>
+            <h2>{{ business_count }}</h2>
+            <p>Business Recipients</p>
+        </div>
+
+        <div class="recipient-card">
+            <i class="fa-solid fa-user"></i>
+            <h2>{{ personal_count }}</h2>
+            <p>Individual Recipients</p>
+        </div>
+
+        <div class="recipient-card">
+            <i class="fa-solid fa-envelope"></i>
+            <h2>{{ total_valid }}</h2>
+            <p>Total Available Emails</p>
+        </div>
+
+    </div>
+
+    <div class="campaign-panel">
+
+        <h2>
+            <i class="fa-solid fa-rocket"></i>
+            Create New Campaign
+        </h2>
+
+        <form
+            action="/send-emails"
+            method="POST"
+            enctype="multipart/form-data"
+        >
+
+            <label for="subject">Email Subject</label>
+
+            <input
+                type="text"
+                id="subject"
+                name="subject"
+                value="Singing Bowls Export Presentation"
+                required
+            >
+
+            <label for="target_group">Target Audience</label>
+
+            <select
+                id="target_group"
+                name="target_group"
+                required
+            >
+                <option value="all">All Valid Recipients</option>
+                <option value="business">Business Recipients</option>
+                <option value="personal">Individual Recipients</option>
+            </select>
+
+            <label for="email_content">Email Content</label>
+
+            <textarea
+                id="email_content"
+                name="email_content"
+                rows="10"
+                required
+            >Hello,
+
+We would like to introduce our Singing Bowl products.
+
+Please find the attached presentation for further details.
+
+Thank you.</textarea>
+
+            <label for="attachment">
+                Attachment
+            </label>
+
+            <input
+                type="file"
+                id="attachment"
+                name="attachment"
+                accept=".pdf,.ppt,.pptx,.doc,.docx"
+            >
+
+            <p class="small-note">
+                Supported formats: PDF, PowerPoint and Word documents.
+                If no file is selected, presentation.pdf will be used.
+            </p>
+
+            <button
+                type="submit"
+                class="wide-gradient-button"
+            >
+                <i class="fa-solid fa-paper-plane"></i>
+                Launch Campaign
+            </button>
+
+        </form>
+
+    </div>
+
+</section>
+
+{% endblock %}

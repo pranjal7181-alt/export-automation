@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+
+{% block title %}
+Upload Results | EmailPro
+{% endblock %}
+
+{% block content %}
+
+<section class="result-page">
+
+    <div class="page-heading">
+        <h1>
+            <i class="fa-solid fa-file-circle-check"></i>
+            Upload Results
+        </h1>
+
+        <p>
+            Your CSV file was uploaded, validated and classified successfully.
+        </p>
+    </div>
+
+    <div class="report-summary">
+
+        <div class="report-card total-card">
+            <i class="fa-solid fa-users"></i>
+            <h2>{{ total_contacts }}</h2>
+            <p>Total Contacts</p>
+        </div>
+
+        <div class="report-card success-card">
+            <i class="fa-solid fa-circle-check"></i>
+            <h2>{{ valid_emails }}</h2>
+            <p>Valid Emails</p>
+        </div>
+
+        <div class="report-card failed-card">
+            <i class="fa-solid fa-circle-xmark"></i>
+            <h2>{{ invalid_emails }}</h2>
+            <p>Invalid Emails</p>
+        </div>
+
+        <div class="report-card business-card">
+            <i class="fa-solid fa-building"></i>
+            <h2>{{ business_emails }}</h2>
+            <p>Business Emails</p>
+        </div>
+
+        <div class="report-card personal-card">
+            <i class="fa-solid fa-user"></i>
+            <h2>{{ personal_emails }}</h2>
+            <p>Personal Emails</p>
+        </div>
+
+    </div>
+
+    <div class="delivery-log">
+
+        <div class="log-header">
+            <h2>
+                <i class="fa-solid fa-table"></i>
+                Validated Contacts
+            </h2>
+
+            <div>
+                <a href="/classify" class="primary-button">
+                    View Classification
+                </a>
+
+                <a href="/send" class="primary-button">
+                    Send Campaign
+                </a>
+            </div>
+        </div>
+
+        <div class="table-wrapper">
+            {{ table | safe }}
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

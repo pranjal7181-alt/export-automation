@@ -1,0 +1,165 @@
+{% extends "base.html" %}
+
+{% block title %}
+Campaign Reports | EmailPro
+{% endblock %}
+
+{% block content %}
+
+<section class="reports-page">
+
+    <div class="page-heading">
+        <h1>
+            <i class="fa-solid fa-chart-line"></i>
+            Campaign Reports
+        </h1>
+
+        <p>
+            Track email delivery performance and download campaign results.
+        </p>
+    </div>
+
+    <div class="report-summary">
+
+        <div class="report-card success-card">
+            <i class="fa-solid fa-circle-check"></i>
+            <h2>{{ delivered }}</h2>
+            <p>Delivered Emails</p>
+        </div>
+
+        <div class="report-card failed-card">
+            <i class="fa-solid fa-circle-xmark"></i>
+            <h2>{{ failed }}</h2>
+            <p>Failed Emails</p>
+        </div>
+
+        <div class="report-card pending-card">
+            <i class="fa-solid fa-clock"></i>
+            <h2>{{ skipped }}</h2>
+            <p>Skipped Emails</p>
+        </div>
+
+        <div class="report-card total-card">
+            <i class="fa-solid fa-envelope"></i>
+            <h2>{{ total }}</h2>
+            <p>Total Emails</p>
+        </div>
+
+    </div>
+
+    <div class="delivery-panel">
+
+        <div class="delivery-header">
+            <h2>Delivery Success Rate</h2>
+
+            <span>
+                {{ success_rate }}%
+            </span>
+        </div>
+
+        <div class="progress-track">
+          <div
+    class="progress-fill"
+    data-progress="{{ success_rate }}"
+></div>  
+        </div>
+
+        <p class="delivery-message">
+            {{ delivered }} out of {{ total }} emails were delivered successfully.
+        </p>
+
+    </div>
+
+    <div class="delivery-log">
+
+        <div class="log-header">
+            <h2>
+                <i class="fa-solid fa-list"></i>
+                Delivery Log
+            </h2>
+
+            <a
+                href="/download-report"
+                class="primary-button"
+            >
+                <i class="fa-solid fa-download"></i>
+                Download Report
+            </a>
+        </div>
+
+        {% if reports %}
+
+            <div class="table-wrapper">
+
+                <table class="report-table">
+
+                    <thead>
+                        <tr>
+                            <th>Email Address</th>
+                            <th>Status</th>
+                            <th>Message</th>
+                            <th>Date and Time</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {% for report in reports %}
+
+                            <tr>
+                                <td>{{ report.email }}</td>
+
+                                <td>
+                                    {% if report.status == "Delivered" %}
+                                        <span class="status-badge delivered-status">
+                                            Delivered
+                                        </span>
+
+                                    {% elif report.status == "Failed" %}
+                                        <span class="status-badge failed-status">
+                                            Failed
+                                        </span>
+
+                                    {% else %}
+                                        <span class="status-badge skipped-status">
+                                            {{ report.status }}
+                                        </span>
+                                    {% endif %}
+                                </td>
+
+                                <td>{{ report.message }}</td>
+
+                                <td>{{ report.timestamp }}</td>
+                            </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        {% else %}
+
+            <div class="empty-report">
+                <i class="fa-solid fa-inbox"></i>
+
+                <h3>No campaign reports available</h3>
+
+                <p>
+                    Send an email campaign to generate delivery reports.
+                </p>
+
+                <a href="/send" class="primary-button">
+                    Create Campaign
+                </a>
+            </div>
+
+        {% endif %}
+
+    </div>
+
+</section>
+
+{% endblock %}

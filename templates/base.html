@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        {% block title %}EmailPro{% endblock %}
+    </title>
+
+    <link
+    rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}"
+>
+
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    >
+</head>
+
+<body>
+
+    <nav class="navbar">
+
+        <div class="nav-container">
+
+            <a href="/" class="logo">
+                <i class="fa-solid fa-envelope-circle-check"></i>
+                <span>EmailPro</span>
+            </a>
+
+            <div class="nav-links">
+
+                <a href="/">
+                    <i class="fa-solid fa-house"></i>
+                    Home
+                </a>
+
+                <a href="/upload">
+                    <i class="fa-solid fa-upload"></i>
+                    Upload
+                </a>
+
+                <a href="/classify">
+                    <i class="fa-solid fa-robot"></i>
+                    Classify
+                </a>
+
+                <a href="/send">
+                    <i class="fa-solid fa-paper-plane"></i>
+                    Send
+                </a>
+
+                <a href="/reports">
+                    <i class="fa-solid fa-chart-column"></i>
+                    Reports
+                </a>
+
+                <a href="/settings">
+                    <i class="fa-solid fa-gear"></i>
+                    Settings
+                </a>
+
+            </div>
+
+        </div>
+
+    </nav>
+
+    <main class="page-content">
+        {% block content %}{% endblock %}
+    </main>
+
+</body>
+</html>

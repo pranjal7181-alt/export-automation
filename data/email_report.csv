@@ -1,0 +1,22 @@
+name,email,company,status,message,timestamp
+Rahul,rahul@example.com,ABC Exports,Delivered,Email sent successfully.,2026-07-21 22:14:18
+Priya,priya@example.com,XYZ Traders,Delivered,Email sent successfully.,2026-07-21 22:14:22
+Amit,wrong-email,PQR Imports,Skipped,Skipped because the email is invalid.,2026-07-21 22:14:27
+Rahul,rahul@example.com,ABC Exports,Delivered,Email sent successfully.,2026-07-21 22:17:18
+Priya,priya@example.com,XYZ Traders,Delivered,Email sent successfully.,2026-07-21 22:17:23
+Amit,wrong-email,PQR Imports,Skipped,Skipped because the email is invalid.,2026-07-21 22:17:28
+Rahul,rahul@example.com,ABC Exports,Delivered,Email sent successfully.,2026-07-21 23:32:11
+Priya,priya@example.com,XYZ Traders,Delivered,Email sent successfully.,2026-07-21 23:32:15
+Amit,wrong-email,PQR Imports,Skipped,Skipped because the email is invalid.,2026-07-21 23:32:19
+Rahul,rahul@example.com,ABC Exports,Delivered,Email sent successfully.,2026-07-21 23:32:31
+Priya,priya@example.com,XYZ Traders,Delivered,Email sent successfully.,2026-07-21 23:32:35
+Amit,wrong-email,PQR Imports,Skipped,Skipped because the email is invalid.,2026-07-21 23:32:40
+Rahul,rahul@example.com,ABC Exports,Delivered,Email sent successfully.,2026-07-21 23:33:24
+Priya,priya@example.com,XYZ Traders,Delivered,Email sent successfully.,2026-07-21 23:33:28
+Amit,wrong-email,PQR Imports,Skipped,Skipped because the email is invalid.,2026-07-21 23:33:33
+Rahul,rahul@example.com,ABC Exports,Delivered,Email sent successfully.,2026-07-21 23:36:42
+Priya,priya@example.com,XYZ Traders,Delivered,Email sent successfully.,2026-07-21 23:36:46
+Amit,wrong-email,PQR Imports,Skipped,Skipped because the email is invalid.,2026-07-21 23:36:50
+Rahul,rahul@example.com,ABC Exports,Delivered,Email sent successfully.,2026-07-21 23:36:48
+Priya,priya@example.com,XYZ Traders,Delivered,Email sent successfully.,2026-07-21 23:36:52
+Amit,wrong-email,PQR Imports,Skipped,Skipped because the email is invalid.,2026-07-21 23:36:56

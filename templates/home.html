@@ -1,0 +1,95 @@
+{% extends "base.html" %}
+
+{% block title %}
+Home | EmailPro
+{% endblock %}
+
+{% block content %}
+
+<section class="hero-section">
+
+    <h1>Quick Actions</h1>
+
+    <div class="action-grid">
+
+        <div class="action-card">
+
+            <div class="action-icon">
+                <i class="fa-solid fa-file-csv"></i>
+            </div>
+
+            <h2>Upload CSV</h2>
+
+            <p>
+                Upload a CSV file containing customer
+                or business email lists.
+            </p>
+
+            <a href="/upload" class="primary-button">
+                Upload
+            </a>
+
+        </div>
+
+        <div class="action-card">
+
+            <div class="action-icon">
+                <i class="fa-solid fa-filter-circle-xmark"></i>
+            </div>
+
+            <h2>Remove Duplicates</h2>
+
+            <p>
+                Automatically remove duplicate email
+                addresses from your database.
+            </p>
+
+            <a href="/classify" class="primary-button">
+                Clean List
+            </a>
+
+        </div>
+
+        <div class="action-card">
+
+            <div class="action-icon">
+                <i class="fa-solid fa-robot"></i>
+            </div>
+
+            <h2>AI Classification</h2>
+
+            <p>
+                Categorise emails into business and
+                individual recipients.
+            </p>
+
+            <a href="/classify" class="primary-button">
+                Classify
+            </a>
+
+        </div>
+
+        <div class="action-card">
+
+            <div class="action-icon">
+                <i class="fa-solid fa-paper-plane"></i>
+            </div>
+
+            <h2>Send Campaign</h2>
+
+            <p>
+                Launch personalised email campaigns
+                with attachments and tracking.
+            </p>
+
+            <a href="/send" class="primary-button">
+                Send Emails
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

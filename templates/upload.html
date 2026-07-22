@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+
+{% block title %}
+Upload Emails | EmailPro
+{% endblock %}
+
+{% block content %}
+
+<section class="upload-page">
+
+    <div class="page-heading">
+        <h1>
+            <i class="fa-solid fa-upload"></i>
+            Upload Email Database
+        </h1>
+
+        <p>
+            Upload your customer or business email list in CSV format.
+        </p>
+    </div>
+
+    <form
+        action="/upload"
+        method="POST"
+        enctype="multipart/form-data"
+        class="upload-form"
+    >
+
+        <div class="upload-box">
+
+            <div class="upload-large-icon">
+                <i class="fa-solid fa-file-arrow-up"></i>
+            </div>
+
+            <h2>Select CSV File</h2>
+
+            <p>
+                Choose your email database file.
+            </p>
+
+            <input
+                type="file"
+                name="csvfile"
+                accept=".csv"
+                required
+            >
+
+        </div>
+
+        <button
+            type="submit"
+            class="wide-gradient-button"
+        >
+            <i class="fa-solid fa-upload"></i>
+            Upload Database
+        </button>
+
+    </form>
+
+    <div class="info-panel">
+
+        <h2>
+            <i class="fa-solid fa-circle-info"></i>
+            Supported Format
+        </h2>
+
+        <p>
+            Upload a CSV file containing these columns:
+        </p>
+
+        <div class="format-example">
+            name, email, company
+        </div>
+
+        <p>
+            Duplicate email addresses will be removed automatically.
+        </p>
+
+    </div>
+
+</section>
+
+{% endblock %}

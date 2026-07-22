@@ -1,0 +1,131 @@
+{% extends "base.html" %}
+
+{% block title %}
+Campaign Results | EmailPro
+{% endblock %}
+
+{% block content %}
+
+<section class="reports-page">
+
+    <div class="page-heading">
+        <h1>
+            <i class="fa-solid fa-paper-plane"></i>
+            Campaign Results
+        </h1>
+
+        <p>Your email campaign has finished.</p>
+    </div>
+
+    <div class="report-summary">
+
+        <div class="report-card success-card">
+            <i class="fa-solid fa-circle-check"></i>
+            <h2>{{ sent_count }}</h2>
+            <p>Delivered</p>
+        </div>
+
+        <div class="report-card failed-card">
+            <i class="fa-solid fa-circle-xmark"></i>
+            <h2>{{ failed_count }}</h2>
+            <p>Failed</p>
+        </div>
+
+        <div class="report-card pending-card">
+            <i class="fa-solid fa-clock"></i>
+            <h2>{{ skipped_count }}</h2>
+            <p>Skipped</p>
+        </div>
+
+    </div>
+
+    <div class="delivery-log">
+
+        <div class="log-header">
+            <h2>
+                <i class="fa-solid fa-list"></i>
+                Delivery Results
+            </h2>
+
+            <a href="/reports" class="primary-button">
+                View Reports
+            </a>
+        </div>
+
+        {% if results %}
+
+        <div class="table-wrapper">
+
+            <table class="report-table">
+
+                <thead>
+                    <tr>
+                        <th>Email</th>
+                        <th>Status</th>
+                        <th>Message</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                {% for result in results %}
+
+                    <tr>
+
+                        <td>{{ result.email }}</td>
+
+                        <td>
+
+                            {% if result.status == "Delivered" %}
+
+                                <span class="status-badge delivered-status">
+                                    Delivered
+                                </span>
+
+                            {% elif result.status == "Failed" %}
+
+                                <span class="status-badge failed-status">
+                                    Failed
+                                </span>
+
+                            {% else %}
+
+                                <span class="status-badge skipped-status">
+                                    {{ result.status }}
+                                </span>
+
+                            {% endif %}
+
+                        </td>
+
+                        <td>{{ result.result }}</td>
+
+                    </tr>
+
+                {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        {% else %}
+
+        <div class="empty-report">
+
+            <i class="fa-solid fa-inbox"></i>
+
+            <h3>No results found</h3>
+
+            <p>No emails were processed.</p>
+
+        </div>
+
+        {% endif %}
+
+    </div>
+
+</section>
+
+{% endblock %}

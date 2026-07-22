@@ -1,0 +1,4 @@
+name,email,company,status,classification,email_sent
+Rahul,rahul@example.com,ABC Exports,Valid,Business,Delivered
+Priya,priya@example.com,XYZ Traders,Valid,Business,Delivered
+Amit,wrong-email,PQR Imports,Invalid,Invalid,Skipped
